@@ -1,5 +1,4 @@
 
-#include "M5StickCPlus2.h"
 #include "Wire.h"
 #include "ai_move.h"
 #include "chooseColor.h"
@@ -13,6 +12,7 @@
 #include "square_utils.h"
 #include "state.h"
 #include <Arduino.h>
+#include <M5Unified.h>
 
 int currentIndexDifficulty = 0;
 int mcu_nodes = difficulty_levels[0].node_max;
@@ -28,18 +28,23 @@ mcumax_move move;
 
 void setup() {
   auto cfg = M5.config();
-  StickCP2.begin(cfg);
-  Wire.begin(0, 26, 100000UL);
-  StickCP2.Display.setRotation(3);
-  StickCP2.Display.setTextColor(WHITE);
-  StickCP2.Display.setTextDatum(middle_center);
+  M5.begin(cfg);
+  // The joystick hat lands on different pins depending on the board
+  if (M5.getBoard() == m5::board_t::board_M5StickS3) {
+    Wire.begin(8, 0, 100000UL);
+  } else {
+    Wire.begin(0, 26, 100000UL);
+  }
+  M5.Display.setRotation(3);
+  M5.Display.setTextColor(WHITE);
+  M5.Display.setTextDatum(middle_center);
 }
 
 void loop() {
-  StickCP2.update();
+  M5.update();
   joystick_update();
 
-  if (StickCP2.BtnA.wasDoubleClicked()) {
+  if (M5.BtnA.wasDoubleClicked()) {
     ESP.restart();
   }
 
