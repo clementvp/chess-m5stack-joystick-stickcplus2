@@ -18,7 +18,7 @@ void chooseColor() {
                                     StickCP2.Display.height() / 2);
   StickCP2.Display.drawCenterString("Black", 3 * StickCP2.Display.width() / 4,
                                     StickCP2.Display.height() / 2);
-  if (selectedColor == MCUMAX_BOARD_WHITE) {
+  if (selectedColor == MCUMAX_WHITE) {
     StickCP2.Display.drawRect(StickCP2.Display.width() / 4 - 40,
                               StickCP2.Display.height() / 2 - 20, 80, 60,
                               WHITE);
@@ -30,12 +30,12 @@ void chooseColor() {
 
   if (joystick_isLeft()) {
     StickCP2.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    selectedColor = MCUMAX_BOARD_WHITE;
+    selectedColor = MCUMAX_WHITE;
     StickCP2.Display.clear();
   }
   if (joystick_isRight()) {
     StickCP2.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    selectedColor = MCUMAX_BOARD_BLACK;
+    selectedColor = MCUMAX_BLACK;
     StickCP2.Display.clear();
   }
 

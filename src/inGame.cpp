@@ -7,7 +7,7 @@ extern int selectedColor;
 extern State currentState;
 
 void inGame() {
-  if (selectedColor == MCUMAX_BOARD_WHITE) {
+  if (selectedColor == MCUMAX_WHITE) {
     currentState = PLAYERMOVE;
   } else {
     currentState = AIMOVE;
