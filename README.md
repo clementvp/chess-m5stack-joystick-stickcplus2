@@ -69,6 +69,16 @@ pio device monitor
 - **Gauche/Droite** : Choisir la couleur, ou changer de champ pendant la saisie d'un coup
 - **Bouton** : Valider
 - **Double-clic sur le bouton A** : Redémarrer le jeu
+- **Bouton B** : Ouvrir ou fermer le menu, pendant votre tour ou quand le coup de l'IA est affiché
+
+### Menu de partie
+
+Haut/bas pour choisir, bouton du joystick pour valider.
+
+- **Resume** : reprendre la partie
+- **Last AI move** : revoir le dernier coup de l'IA
+- **Sound** : activer ou couper le son (oublié au redémarrage)
+- **New game** : abandonner la partie, après confirmation (B ou gauche pour annuler)
 
 ### Déroulement d'une partie
 

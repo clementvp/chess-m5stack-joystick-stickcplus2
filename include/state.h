@@ -7,7 +7,8 @@ enum State {
   INGAME,
   PLAYERMOVE,
   AIMOVE,
-  GAMEOVER
+  GAMEOVER,
+  MENU
 };
 
 enum PlayerMoveSelection { FROMROW, FROMCOL, TOROW, TOCOL };

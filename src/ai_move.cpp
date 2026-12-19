@@ -15,6 +15,28 @@ extern int mcu_nodes;
 extern int mcu_depth;
 
 static bool aiMoveDisplayed = false;
+static bool hasLastMove = false;
+static mcumax_move lastMove;
+static bool lastMoveWasPromotion = false;
+
+void ai_reset() {
+  aiMoveDisplayed = false;
+  hasLastMove = false;
+}
+
+bool ai_has_last_move() { return hasLastMove; }
+
+bool ai_move_on_screen() { return aiMoveDisplayed; }
+
+void ai_draw_last_move() {
+  M5.Display.setTextSize(TEXT_SIZE_LARGE);
+  print_move(lastMove);
+  if (lastMoveWasPromotion) {
+    M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
+    M5.Display.drawString("Pawn promoted to Queen", M5.Display.width() / 2,
+                          4 * M5.Display.height() / 5);
+  }
+}
 
 void AiMove() {
   M5.Display.setTextSize(TEXT_SIZE_LARGE);
@@ -43,15 +65,12 @@ void AiMove() {
       currentState = GAMEOVER;
       return;
     }
-    bool promotion = is_promotion(move);
+    lastMove = move;
+    lastMoveWasPromotion = is_promotion(move);
+    hasLastMove = true;
     mcumax_play_move(move);
     screen_clear();
-    print_move(move);
-    if (promotion) {
-      M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
-      M5.Display.drawString("Pawn promoted to Queen", M5.Display.width() / 2,
-                            4 * M5.Display.height() / 5);
-    }
+    ai_draw_last_move();
     aiMoveDisplayed = true;
   }
   if (joystick_isButtonPressed()) {

@@ -20,6 +20,15 @@ extern int toCol;
 extern PlayerMoveSelection currentPlayerMoveSelection;
 static bool turnEvaluated = false;
 
+void player_reset() {
+  fromRow = 0;
+  fromCol = 0;
+  toRow = 0;
+  toCol = 0;
+  currentPlayerMoveSelection = FROMROW;
+  turnEvaluated = false;
+}
+
 void playerMove() {
   M5.Display.setTextSize(TEXT_SIZE_LARGE);
 
@@ -149,12 +158,7 @@ void playerMove() {
         delay(CHECK_DELAY);
         screen_clear();
       }
-      fromRow = 0;
-      fromCol = 0;
-      toRow = 0;
-      toCol = 0;
-      currentPlayerMoveSelection = FROMROW;
-      turnEvaluated = false;
+      player_reset();
       currentState = AIMOVE;
     } else {
       screen_clear();

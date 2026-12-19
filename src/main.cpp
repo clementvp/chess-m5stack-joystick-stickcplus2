@@ -9,6 +9,7 @@
 #include "inGame.h"
 #include "initGame.h"
 #include "joystick_utils.h"
+#include "menu.h"
 #include "player_move.h"
 #include "square_utils.h"
 #include "state.h"
@@ -53,6 +54,10 @@ void loop() {
     ESP.restart();
   }
 
+  if (M5.BtnB.wasClicked()) {
+    menu_button_b();
+  }
+
   switch (currentState) {
   case INIT:
     initGame();
@@ -74,6 +79,9 @@ void loop() {
     break;
   case GAMEOVER:
     gameOver();
+    break;
+  case MENU:
+    menu();
     break;
   }
 
