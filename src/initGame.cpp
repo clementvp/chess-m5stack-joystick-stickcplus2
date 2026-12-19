@@ -1,4 +1,5 @@
 #include "initGame.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 
@@ -19,7 +20,7 @@ void initGame() {
   M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     currentState = CHOOSECOLOR;
   }
 }

@@ -1,5 +1,6 @@
 
 #include "ai_move.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "move_utils.h"
@@ -33,7 +34,7 @@ void AiMove() {
       delay(CHECK_DELAY);
     }
 
-    M5.Display.clear();
+    screen_clear();
     M5.Display.drawString("AI is thinking...", M5.Display.width() / 2,
                           M5.Display.height() / 3);
 
@@ -44,7 +45,7 @@ void AiMove() {
     }
     bool promotion = is_promotion(move);
     mcumax_play_move(move);
-    M5.Display.clear();
+    screen_clear();
     print_move(move);
     if (promotion) {
       M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
@@ -55,7 +56,7 @@ void AiMove() {
   }
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     aiMoveDisplayed = false;
     currentState = PLAYERMOVE;
   }

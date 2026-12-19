@@ -1,4 +1,5 @@
 #include "chooseColor.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "mcu-max.h"
@@ -29,17 +30,17 @@ void chooseColor() {
   if (joystick_isLeft()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
     selectedColor = MCUMAX_WHITE;
-    M5.Display.clear();
+    screen_clear();
   }
   if (joystick_isRight()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
     selectedColor = MCUMAX_BLACK;
-    M5.Display.clear();
+    screen_clear();
   }
 
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     currentState = CHOOSEDIFFICULTY;
   }
 }

@@ -1,4 +1,5 @@
 #include "gameover.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "state.h"
@@ -38,7 +39,7 @@ void gameOver() {
 
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     resultDisplayed = false;
     currentState = INIT;
   }

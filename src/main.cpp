@@ -1,6 +1,7 @@
 
 #include "Wire.h"
 #include "ai_move.h"
+#include "battery.h"
 #include "chooseColor.h"
 #include "chooseDifficulty.h"
 #include "constants.h"
@@ -38,6 +39,7 @@ void setup() {
   M5.Display.setRotation(3);
   M5.Display.setTextColor(WHITE);
   M5.Display.setTextDatum(middle_center);
+  screen_clear();
 }
 
 void loop() {
@@ -72,5 +74,6 @@ void loop() {
     break;
   }
 
+  battery_update();
   joystick_save_prev();
 }

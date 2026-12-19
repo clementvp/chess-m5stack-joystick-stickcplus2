@@ -1,4 +1,5 @@
 #include "chooseDifficulty.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "state.h"
@@ -23,19 +24,19 @@ void chooseDifficulty() {
     if (currentIndexDifficulty > 0) {
       M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
       currentIndexDifficulty--;
-      M5.Display.clear();
+      screen_clear();
     }
   }
   if (joystick_isUp()) {
     if (currentIndexDifficulty < 19) {
       M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
       currentIndexDifficulty++;
-      M5.Display.clear();
+      screen_clear();
     }
   }
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     mcu_nodes = difficulty_levels[currentIndexDifficulty].node_max;
     mcu_depth = difficulty_levels[currentIndexDifficulty].depth_max;
     currentState = INGAME;

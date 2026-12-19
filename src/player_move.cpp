@@ -1,6 +1,7 @@
 
 
 #include "player_move.h"
+#include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "move_utils.h"
@@ -35,7 +36,7 @@ void playerMove() {
       M5.Display.drawString("Player in check", M5.Display.width() / 2,
                             M5.Display.height() / 2);
       delay(CHECK_DELAY);
-      M5.Display.clear();
+      screen_clear();
     }
     turnEvaluated = true;
   }
@@ -81,7 +82,7 @@ void playerMove() {
     } else if (currentPlayerMoveSelection == TOROW) {
       currentPlayerMoveSelection = TOCOL;
     }
-    M5.Display.clear();
+    screen_clear();
   }
   if (joystick_isLeft()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
@@ -92,7 +93,7 @@ void playerMove() {
     } else if (currentPlayerMoveSelection == FROMCOL) {
       currentPlayerMoveSelection = FROMROW;
     }
-    M5.Display.clear();
+    screen_clear();
   }
   if (joystick_isUp()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
@@ -109,7 +110,7 @@ void playerMove() {
       if (toCol < 7)
         toCol++;
     }
-    M5.Display.clear();
+    screen_clear();
   }
   if (joystick_isDown()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
@@ -126,12 +127,12 @@ void playerMove() {
       if (toCol > 0)
         toCol--;
     }
-    M5.Display.clear();
+    screen_clear();
   }
 
   if (joystick_isButtonPressed()) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
-    M5.Display.clear();
+    screen_clear();
     String fromSquareStr = get_square_str(fromRow, fromCol);
     String toSquareStr = get_square_str(toRow, toCol);
     mcumax_move move = (mcumax_move){
@@ -140,13 +141,13 @@ void playerMove() {
     };
     bool promotion = is_promotion(move);
     if (mcumax_play_move(move)) {
-      M5.Display.clear();
+      screen_clear();
       if (promotion) {
         M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
         M5.Display.drawString("Pawn promoted to Queen", M5.Display.width() / 2,
                               M5.Display.height() / 2);
         delay(CHECK_DELAY);
-        M5.Display.clear();
+        screen_clear();
       }
       fromRow = 0;
       fromCol = 0;
@@ -156,12 +157,12 @@ void playerMove() {
       turnEvaluated = false;
       currentState = AIMOVE;
     } else {
-      M5.Display.clear();
+      screen_clear();
       M5.Display.drawString("Invalid Move", M5.Display.width() / 2,
                             M5.Display.height() / 2);
       delay(INVALID_MOVE_DELAY);
       currentState = PLAYERMOVE;
-      M5.Display.clear();
+      screen_clear();
     }
   }
 }

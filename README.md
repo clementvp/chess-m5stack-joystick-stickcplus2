@@ -14,6 +14,7 @@ Ce projet implémente un jeu d'échecs complet sur le M5StickC Plus2 et le M5Sti
 - 🎨 Choix de la couleur des pièces (blanc ou noir)
 - 📊 Affichage des états de jeu (échec, échec et mat, pat)
 - 🔊 Retour sonore pour les actions
+- 🔋 Indicateur de batterie en haut à droite (rouge sous 20 %)
 - ⚡ Fonctionne sur ESP32 et ESP32-S3
 - 🔄 Redémarrage rapide (double-clic sur le bouton A)
 
