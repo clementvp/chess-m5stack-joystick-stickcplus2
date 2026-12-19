@@ -23,18 +23,6 @@ void AiMove() {
 
     if (gameState == MCUMAX_GAME_CHECKMATE ||
         gameState == MCUMAX_GAME_STALEMATE) {
-      M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
-      if (gameState == MCUMAX_GAME_CHECKMATE) {
-        M5.Display.drawString("AI in Checkmate!", M5.Display.width() / 2,
-                              M5.Display.height() / 3);
-        M5.Display.drawString("Player wins", M5.Display.width() / 2,
-                              M5.Display.height() / 2);
-      } else {
-        M5.Display.drawString("Stalemate - Draw", M5.Display.width() / 2,
-                              M5.Display.height() / 2);
-      }
-      delay(CHECK_DELAY);
-      M5.Display.clear();
       currentState = GAMEOVER;
       return;
     }

@@ -75,7 +75,7 @@ pio device monitor
 2. **Choix de la difficulté** : un niveau de 1 à 20
 3. **Jeu** : saisissez la case de départ puis la case d'arrivée (lettre a-h, puis chiffre 1-8), et validez
 4. **Tour de l'IA** : l'IA calcule et joue ; appuyez sur le bouton pour reprendre la main
-5. **Fin de partie** : mat ou pat
+5. **Fin de partie** : le résultat (mat ou pat) reste affiché jusqu'à l'appui sur le bouton
 
 ### Niveaux de difficulté
 
