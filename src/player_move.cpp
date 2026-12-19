@@ -5,6 +5,7 @@
 #include "constants.h"
 #include "joystick_utils.h"
 #include "move_utils.h"
+#include "sound.h"
 #include "square_utils.h"
 #include "state.h"
 #include <Arduino.h>
@@ -83,7 +84,7 @@ void playerMove() {
   }
 
   if (joystick_isRight()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     if (currentPlayerMoveSelection == FROMROW) {
       currentPlayerMoveSelection = FROMCOL;
     } else if (currentPlayerMoveSelection == FROMCOL) {
@@ -94,7 +95,7 @@ void playerMove() {
     screen_clear();
   }
   if (joystick_isLeft()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     if (currentPlayerMoveSelection == TOCOL) {
       currentPlayerMoveSelection = TOROW;
     } else if (currentPlayerMoveSelection == TOROW) {
@@ -105,7 +106,7 @@ void playerMove() {
     screen_clear();
   }
   if (joystick_isUp()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     if (currentPlayerMoveSelection == FROMROW) {
       if (fromRow < 7)
         fromRow++;
@@ -122,7 +123,7 @@ void playerMove() {
     screen_clear();
   }
   if (joystick_isDown()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     if (currentPlayerMoveSelection == FROMROW) {
       if (fromRow > 0)
         fromRow--;
@@ -140,7 +141,7 @@ void playerMove() {
   }
 
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     screen_clear();
     String fromSquareStr = get_square_str(fromRow, fromCol);
     String toSquareStr = get_square_str(toRow, toCol);

@@ -3,6 +3,7 @@
 #include "constants.h"
 #include "joystick_utils.h"
 #include "mcu-max.h"
+#include "sound.h"
 #include "state.h"
 #include <M5Unified.h>
 
@@ -28,18 +29,18 @@ void chooseColor() {
   }
 
   if (joystick_isLeft()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     selectedColor = MCUMAX_WHITE;
     screen_clear();
   }
   if (joystick_isRight()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     selectedColor = MCUMAX_BLACK;
     screen_clear();
   }
 
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     screen_clear();
     currentState = CHOOSEDIFFICULTY;
   }

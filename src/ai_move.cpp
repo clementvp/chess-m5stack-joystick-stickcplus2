@@ -4,6 +4,7 @@
 #include "constants.h"
 #include "joystick_utils.h"
 #include "move_utils.h"
+#include "sound.h"
 #include "square_utils.h"
 #include "state.h"
 #include <Arduino.h>
@@ -74,7 +75,7 @@ void AiMove() {
     aiMoveDisplayed = true;
   }
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     screen_clear();
     aiMoveDisplayed = false;
     currentState = PLAYERMOVE;

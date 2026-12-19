@@ -2,6 +2,7 @@
 #include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
+#include "sound.h"
 #include "state.h"
 #include <Arduino.h>
 #include <M5Unified.h>
@@ -38,7 +39,7 @@ void gameOver() {
   }
 
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     screen_clear();
     resultDisplayed = false;
     currentState = INIT;

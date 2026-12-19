@@ -2,6 +2,7 @@
 #include "battery.h"
 #include "constants.h"
 #include "joystick_utils.h"
+#include "sound.h"
 #include "state.h"
 #include <M5Unified.h>
 
@@ -22,20 +23,20 @@ void chooseDifficulty() {
 
   if (joystick_isDown()) {
     if (currentIndexDifficulty > 0) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       currentIndexDifficulty--;
       screen_clear();
     }
   }
   if (joystick_isUp()) {
     if (currentIndexDifficulty < 19) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       currentIndexDifficulty++;
       screen_clear();
     }
   }
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     screen_clear();
     mcu_nodes = difficulty_levels[currentIndexDifficulty].node_max;
     mcu_depth = difficulty_levels[currentIndexDifficulty].depth_max;

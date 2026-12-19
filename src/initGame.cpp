@@ -5,6 +5,7 @@
 #include "joystick_utils.h"
 #include "player_move.h"
 
+#include "sound.h"
 #include "state.h"
 #include <M5Unified.h>
 #include <mcu-max.h>
@@ -21,7 +22,7 @@ void initGame() {
                         M5.Display.width() / 2, M5.Display.height() / 2);
   M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
   if (joystick_isButtonPressed()) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     ai_reset();
     player_reset();
     screen_clear();

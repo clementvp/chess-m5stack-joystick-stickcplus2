@@ -4,6 +4,7 @@
 #include "board_view.h"
 #include "constants.h"
 #include "joystick_utils.h"
+#include "sound.h"
 #include "state.h"
 #include <Arduino.h>
 #include <M5Unified.h>
@@ -128,29 +129,29 @@ void menu() {
 
   if (menuScreen == LIST) {
     if (joystick_isUp() && selectedItem > 0) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       selectedItem--;
       needsDraw = true;
     }
     if (joystick_isDown() && selectedItem < MENU_ITEM_COUNT - 1) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       selectedItem++;
       needsDraw = true;
     }
     if (pressed) {
       select();
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
     }
   } else if ((menuScreen == BOARD || menuScreen == LAST_MOVE) && pressed) {
-    M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+    beep();
     show(LIST);
   } else if (menuScreen == CONFIRM) {
     if (pressed) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       screen_clear();
       currentState = INIT;
     } else if (joystick_isLeft()) {
-      M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
+      beep();
       show(LIST);
     }
   }
