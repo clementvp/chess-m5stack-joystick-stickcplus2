@@ -150,8 +150,16 @@ void playerMove() {
         get_square((char *)fromSquareStr.c_str()),
         get_square((char *)toSquareStr.c_str()),
     };
+    bool promotion = is_promotion(move);
     if (mcumax_play_move(move)) {
       M5.Display.clear();
+      if (promotion) {
+        M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
+        M5.Display.drawString("Pawn promoted to Queen", M5.Display.width() / 2,
+                              M5.Display.height() / 2);
+        delay(CHECK_DELAY);
+        M5.Display.clear();
+      }
       fromRow = 0;
       fromCol = 0;
       toRow = 0;

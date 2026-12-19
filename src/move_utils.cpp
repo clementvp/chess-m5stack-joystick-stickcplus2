@@ -15,3 +15,9 @@ void print_move(mcumax_move move) {
   M5.Display.drawString(toStr, M5.Display.width() / 2 + MOVE_STRING_OFFSET,
                         M5.Display.height() / 2);
 }
+
+bool is_promotion(mcumax_move move) {
+  int rank = MCUMAX_SQUARE_RANK(move.to);
+  return MCUMAX_PIECE_TYPE(mcumax_get_piece(move.from)) == MCUMAX_PAWN &&
+         (rank == 0 || rank == 7);
+}

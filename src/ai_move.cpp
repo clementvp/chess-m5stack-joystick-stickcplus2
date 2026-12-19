@@ -54,9 +54,15 @@ void AiMove() {
       currentState = GAMEOVER;
       return;
     }
+    bool promotion = is_promotion(move);
     mcumax_play_move(move);
     M5.Display.clear();
     print_move(move);
+    if (promotion) {
+      M5.Display.setTextSize(TEXT_SIZE_MEDIUM);
+      M5.Display.drawString("Pawn promoted to Queen", M5.Display.width() / 2,
+                            4 * M5.Display.height() / 5);
+    }
     aiMoveDisplayed = true;
   }
   if (joystick_isButtonPressed()) {
