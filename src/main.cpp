@@ -41,6 +41,7 @@ void setup() {
     Wire.begin(0, 26, 100000UL);
   }
   M5.Display.setRotation(3);
+  menu_apply_brightness();
   M5.Display.setTextColor(WHITE);
   M5.Display.setTextDatum(middle_center);
   screen_clear();

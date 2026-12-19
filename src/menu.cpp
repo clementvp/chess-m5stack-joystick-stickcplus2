@@ -16,6 +16,7 @@ enum MenuItem {
   SHOW_BOARD,
   LAST_AI_MOVE,
   SOUND,
+  BRIGHTNESS,
   NEW_GAME,
   MENU_ITEM_COUNT
 };
@@ -26,6 +27,24 @@ static MenuScreen menuScreen = LIST;
 static int selectedItem = RESUME;
 static bool needsDraw = false;
 static uint8_t savedVolume = 0;
+
+// Screen brightness in percent. Never 0, which would leave a black screen
+const int BRIGHTNESS_STEP = 10;
+static int brightness = 50;
+
+void menu_apply_brightness() {
+  M5.Display.setBrightness(brightness * 255 / 100);
+}
+
+static void changeBrightness(int step) {
+  int value = constrain(brightness + step, BRIGHTNESS_STEP, 100);
+  if (value != brightness) {
+    brightness = value;
+    menu_apply_brightness();
+    beep();
+    needsDraw = true;
+  }
+}
 
 static void show(MenuScreen screen) {
   menuScreen = screen;
@@ -42,14 +61,16 @@ static void resume() {
 }
 
 static void drawList() {
+  String light = "Light: " + String(brightness) + "%";
   const char *labels[MENU_ITEM_COUNT] = {
-      "Resume", "Show board", "Last AI move",
-      M5.Speaker.getVolume() > 0 ? "Sound: On" : "Sound: Off", "New game"};
+      "Resume",       "Show board",
+      "Last AI move", M5.Speaker.getVolume() > 0 ? "Sound: On" : "Sound: Off",
+      light.c_str(),  "New game"};
 
   M5.Display.setTextSize(TEXT_SIZE_LARGE);
   M5.Display.setTextDatum(middle_left);
   for (int i = 0; i < MENU_ITEM_COUNT; i++) {
-    int y = 26 + i * 22;
+    int y = 22 + i * 20;
     if (i == selectedItem) {
       M5.Display.drawString(">", 30, y);
     }
@@ -138,7 +159,15 @@ void menu() {
       selectedItem++;
       needsDraw = true;
     }
-    if (pressed) {
+    if (selectedItem == BRIGHTNESS) {
+      // Adjusted with left and right only
+      if (joystick_isLeft()) {
+        changeBrightness(-BRIGHTNESS_STEP);
+      }
+      if (joystick_isRight()) {
+        changeBrightness(BRIGHTNESS_STEP);
+      }
+    } else if (pressed) {
       select();
       beep();
     }

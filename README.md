@@ -79,6 +79,7 @@ Haut/bas pour choisir, bouton du joystick pour valider.
 - **Show board** : voir l'échiquier (vos pièces en bas), sans jouer dessus ; le bouton du joystick revient au menu
 - **Last AI move** : revoir le dernier coup de l'IA
 - **Sound** : activer ou couper le son (oublié au redémarrage)
+- **Light** : luminosité de l'écran, de 10 à 100 % avec gauche/droite (50 % au démarrage)
 - **New game** : abandonner la partie, après confirmation (B ou gauche pour annuler)
 
 ### Déroulement d'une partie
