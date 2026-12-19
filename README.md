@@ -182,44 +182,9 @@ Clément Van Peuter
 
 Développé pour M5StickC Plus2 et M5StickS3 avec PlatformIO
 
-## Licences des composants
-
-Ce projet utilise les composants suivants sous différentes licences :
-
-### Bibliothèques tierces
-
-- **mcu-max** : moteur d'échecs, par Gissio
-  - Licence : MIT
-  - https://github.com/Gissio/mcu-max
-
-- **M5Unified**, **M5GFX** et **M5PM1** : bibliothèques officielles M5Stack
-  - Licence : MIT
-  - Copyright (c) M5Stack
-
-### Projet global
-
-Le code source de ce projet (hors bibliothèques tierces) est sous licence CC BY-NC-SA 4.0.
-
 ## Licence
 
-**CC BY-NC-SA 4.0** (Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International)
-
-Ce projet est sous licence Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
-
-Vous êtes libre de :
-- ✅ **Partager** : copier et redistribuer le matériel sous n'importe quel format
-- ✅ **Adapter** : remixer, transformer et créer à partir du matériel
-
-Selon les conditions suivantes :
-- 📝 **Attribution** : Vous devez créditer l'œuvre, fournir un lien vers la licence et indiquer si des modifications ont été effectuées
-- 🚫 **Pas d'utilisation commerciale** : Vous ne pouvez pas utiliser le matériel à des fins commerciales
-- 🔄 **Partage dans les mêmes conditions** : Si vous remixez, transformez ou créez à partir du matériel, vous devez diffuser vos contributions sous la même licence que l'original
-
-Pour plus d'informations : https://creativecommons.org/licenses/by-nc-sa/4.0/
-
-## Contributions
-
-Les contributions sont les bienvenues ! N'hésitez pas à ouvrir une issue ou une pull request.
+[CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), hors bibliothèques tierces.
 
 ## Notes
 
