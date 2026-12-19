@@ -33,6 +33,9 @@ void setup() {
   // The joystick hat lands on different pins depending on the board
   if (M5.getBoard() == m5::board_t::board_M5StickS3) {
     Wire.begin(8, 0, 100000UL);
+    // Quieter than the Plus2 by default. M5Stack advises staying under 75%
+    // (191) on battery to avoid reboots
+    M5.Speaker.setVolume(180);
   } else {
     Wire.begin(0, 26, 100000UL);
   }

@@ -30,7 +30,7 @@ Les broches I2C dépendent de la carte, détectée au démarrage (`src/main.cpp`
 | M5StickC Plus2 | GPIO 0 | GPIO 26 |
 | M5StickS3 | GPIO 8 | GPIO 0 |
 
-> Le support du StickS3 compile mais n'a pas encore été validé sur le matériel. La page M5Stack du Hat Joystick ne mentionne pas cette carte : son câblage est déduit des connecteurs.
+> La page M5Stack du Hat Joystick ne mentionne pas le StickS3 : le câblage ci-dessus a été déduit des connecteurs, puis vérifié sur la carte.
 
 ## Installation
 
