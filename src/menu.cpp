@@ -1,6 +1,7 @@
 #include "menu.h"
 #include "ai_move.h"
 #include "battery.h"
+#include "board_view.h"
 #include "constants.h"
 #include "joystick_utils.h"
 #include "state.h"
@@ -9,8 +10,15 @@
 
 extern State currentState;
 
-enum MenuItem { RESUME, LAST_AI_MOVE, SOUND, NEW_GAME, MENU_ITEM_COUNT };
-enum MenuScreen { LIST, LAST_MOVE, CONFIRM };
+enum MenuItem {
+  RESUME,
+  SHOW_BOARD,
+  LAST_AI_MOVE,
+  SOUND,
+  NEW_GAME,
+  MENU_ITEM_COUNT
+};
+enum MenuScreen { LIST, BOARD, LAST_MOVE, CONFIRM };
 
 static State previousState = PLAYERMOVE;
 static MenuScreen menuScreen = LIST;
@@ -34,13 +42,13 @@ static void resume() {
 
 static void drawList() {
   const char *labels[MENU_ITEM_COUNT] = {
-      "Resume", "Last AI move",
+      "Resume", "Show board", "Last AI move",
       M5.Speaker.getVolume() > 0 ? "Sound: On" : "Sound: Off", "New game"};
 
   M5.Display.setTextSize(TEXT_SIZE_LARGE);
   M5.Display.setTextDatum(middle_left);
   for (int i = 0; i < MENU_ITEM_COUNT; i++) {
-    int y = 34 + i * 26;
+    int y = 26 + i * 22;
     if (i == selectedItem) {
       M5.Display.drawString(">", 30, y);
     }
@@ -55,6 +63,8 @@ static void draw() {
 
   if (menuScreen == LIST) {
     drawList();
+  } else if (menuScreen == BOARD) {
+    draw_board();
   } else if (menuScreen == CONFIRM) {
     M5.Display.setTextSize(TEXT_SIZE_LARGE);
     M5.Display.drawString("New game?", x, M5.Display.height() / 3);
@@ -81,6 +91,9 @@ static void select() {
   switch (selectedItem) {
   case RESUME:
     resume();
+    break;
+  case SHOW_BOARD:
+    show(BOARD);
     break;
   case LAST_AI_MOVE:
     show(LAST_MOVE);
@@ -128,7 +141,7 @@ void menu() {
       select();
       M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
     }
-  } else if (menuScreen == LAST_MOVE && pressed) {
+  } else if ((menuScreen == BOARD || menuScreen == LAST_MOVE) && pressed) {
     M5.Speaker.tone(TONE_FREQ, TONE_DURATION);
     show(LIST);
   } else if (menuScreen == CONFIRM) {

@@ -76,6 +76,7 @@ pio device monitor
 Haut/bas pour choisir, bouton du joystick pour valider.
 
 - **Resume** : reprendre la partie
+- **Show board** : voir l'échiquier (vos pièces en bas), sans jouer dessus ; le bouton du joystick revient au menu
 - **Last AI move** : revoir le dernier coup de l'IA
 - **Sound** : activer ou couper le son (oublié au redémarrage)
 - **New game** : abandonner la partie, après confirmation (B ou gauche pour annuler)
